@@ -9,7 +9,7 @@ Exercises for the course:
   * [Experimental design](https://github.com/bcfgothenburg/VT22/wiki/R-III:-Experimental-design) 
   * [Statistics in R](https://github.com/bcfgothenburg/VT22/wiki/R-IV:-Statistics-in-R) 
   * [Visualization](https://github.com/bcfgothenburg/VT22/wiki/R-V:-Visualization) 
-  * [If You Have Time: Tidyverse Exercise](https://github.com/bcfgothenburg/VT21/wiki/R-IV:-Tidyverse) 
+  * [If You Have Time: Tidyverse Exercise](https://github.com/bcfgothenburg/VT22/wiki/R-IV:-Tidyverse) 
 
 
 ***
