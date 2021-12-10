@@ -210,7 +210,7 @@ the demo.
 
 8.  **_How many samples would you need for a 80 % power?_**
 
-### If you have time
+## If you have time
 
 9.  We can also calculate power for a ``Linear Regression model``. Below is
     a summary of a Linear regression of the `PimaIndiansDiabetes`
