@@ -3,11 +3,11 @@ _Course: VT22 Bioinformatics 1 (SC00037)_
 
 **The aim of these exercises is to introduce you to:**
 
-**1. The frequently used NCBI system for accessing molecular biology information**
+1. The frequently used **NCBI** system for accessing molecular biology information
 
-**2. The UCSC Genome Browser, a web-based system for accessing genome information and other molecular biology data**
+2. The **UCSC Genome Browser**, a web-based system for accessing genome information and other molecular biology data
 
-**3. Ensembl and their retrieval engine BioMart**
+3. **Ensembl** and their retrieval engine BioMart
 
 <hr>
 <p align="center">
