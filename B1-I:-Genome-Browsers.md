@@ -321,7 +321,7 @@ Now, let's extract the sheep ortologues of these genes. Click on ``Filters -> MU
 >Q46. How many genes did you find that were orthologues?
 
 ***
-### Home: [Bioinformatics 1 (SC00037)](https://github.com/bcfgothenburg/VT22/wiki)
+### Home: [Bioinformatics 1 (SC00037)](https://github.com/bcfgothenburg/VT22/wiki/Bioinformatics-I)
 ***
 
 _NCBI: Developed by Tore Samuelsson, Marcela Dávila, 2010. Modified by Marcela Dávila and Katarina Truvé, 2017_
