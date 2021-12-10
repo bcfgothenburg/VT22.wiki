@@ -1,12 +1,6 @@
-### Course: VT22 Bioinformatics 1 (SC00037)
-<hr>
+## Courses given during spring 2022
 
-  * [Genome Browsers](https://github.com/bcfgothenburg/VT21/wiki/B1-I:Genome-Browsers)
-  * [Examining HIV genes and proteins](https://github.com/bcfgothenburg/VT21/wiki/B1-II:-Examining-HIV-genes-and-proteins) 
-  * [Proteomics](https://github.com/bcfgothenburg/VT21/wiki/B1-III:-Proteomics) 
-  * [Functional analysis](https://github.com/bcfgothenburg/VT21/wiki/B1-IV:-Functional-analysis) 
+  * SC00037: [Bioinformatics 1](https://github.com/bcfgothenburg/VT22/wiki/Bioinformatics-I)
+  * SC00035: [R Programming](https://github.com/bcfgothenburg/VT22/wiki/R-programming)
+  * SC00036: [Unix applied to genomic data](https://github.com/bcfgothenburg/VT22/wiki/Unix-applied-to-genomic-data)
 
-
-***
-### Home: [VT22 courses](https://github.com/bcfgothenburg/VT22)
-***
