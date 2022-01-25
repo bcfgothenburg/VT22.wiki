@@ -37,6 +37,7 @@ Install the following packages by typing the following code in the ``console``:
 install.packages("tidyverse")
 install.packages("readxl")
 install.packages("writexl")
+install.packages("kableExtra")
 
 if (!requireNamespace('BiocManager', quietly = TRUE))
     install.packages('BiocManager')
@@ -49,6 +50,7 @@ Now, load them so ``R`` can use their functions:
 library(tidyverse)
 library(readxl)
 library(writexl)
+library(kableExtra)
 library(EnhancedVolcano)
 ```
 
@@ -411,8 +413,13 @@ a discovery has to be for us to believe in it!
 ```
 </details><br>-->
 
+The following code will select peptides with a fold change greater than 1 and a fdr less than 0.05. ``kable`` will format the information into a nice table:
 
-Save the results in an excel file. We will use them later in the course:
+```r
+kable(exprdata_out[(exprdata_out$log2FC >1 & exprdata_out$fdr < 0.05),], caption = "Hypoxia peptides, FC > 1 and FDR < 0.05")
+```
+
+Save **all** the results in an excel file. We will use them later in the course:
 
 ```r
 write_xlsx(exprdata_out, "results.xlsx")
