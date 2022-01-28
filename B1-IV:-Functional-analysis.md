@@ -132,7 +132,7 @@ Now go to [BioGRID](https://thebiogrid.org) and check the same protein here.
 
 </details><br>-->
 
->Q6. Why do you think there is a difference? 
+>Q6. Why do you think there is a difference between this result and the one you got at HPDR? 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
