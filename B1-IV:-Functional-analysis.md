@@ -457,7 +457,7 @@ to those specifi pathways
 ```
 </details><br>-->
 
->Q15. How many proteins from our dataset were found in the most enriched pathway? What protein are those?
+>Q15. How many proteins from our dataset were found in the most enriched pathway? What proteins are those?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -483,7 +483,7 @@ Now click at the node representing the most enriched pathway in the **view port*
 
 There are some proteins/complexes that are filled (or half filled) in a darker yellow color. Zoom in to any of the ``aminoacyl-tRNA synthetase multienzyme complexes``. Hover over the complex, a blue arrow will appear. Click on it, you will get the proteins that belong to that complex.
 
->Q16. Why are some proteins highlighted and other are not?
+>Q16. Why are some proteins highlighted and others are not?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -579,7 +579,7 @@ Metabolism                                -> Metabolism
 
 Click on ``Gene_Ontology`` within the **Annotation Summary Results**:
 
->Q20. Why are tehre some terms in ``red``?
+>Q20. Why are there some terms in ``red``?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
