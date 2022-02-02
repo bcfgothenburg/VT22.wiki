@@ -188,7 +188,7 @@ Posttranslational modifications (PTMs) are covalent processing events that chang
 
 
 
-Go to the ``Cross-references`` section. Look for the 3D structure with the entry ID ``1RFN`` and follow the link. This will open the ``PDB`` database. 
+Go to the ``Cross-references`` section. Look for the 3D structure with the entry ID ``1RFN`` and follow the link. This will open the ``PDB`` database. Remember that this database is hosted at different sites, so depending on which site you choose (PDBe - Europe, PDBj - Japan, RCSB PDB - US), the layout will be slightly different but the data will be the same. 
 
 This structure was elucidated via X-ray diffraction using a solution that besides containing ``F9``, contained three ligands.
 
