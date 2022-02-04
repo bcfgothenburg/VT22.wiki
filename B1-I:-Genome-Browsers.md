@@ -368,6 +368,8 @@ record and where the sequence is from human.
 
 </details><br>-->
 
+Click on ``Advanced`` under the search box.
+
 >Q18. How many chimpanzee sequences that have the word ``mRNA`` in their titles are available?
 
 <!--<details>
@@ -736,7 +738,7 @@ Finally set the output format as ``sequence``. Click on ``summary/statistics``. 
 
 </details><br>-->
 
-You can now download the data by clicking get output, for further studies/processing. But we will skip this for the time being.
+Go back to the Table Browser. You can now download the data by clicking ``get output`` for further studies/processing. But we will skip this for the time being.
 
 
 ## Visualization of your own data
@@ -905,7 +907,7 @@ TEFWKQYVD
 
 Now let's do some data mining. We will identify **sheep genes that are orthologues to human coding genes related to coagulation**.
 
-Go to [BioMart](http://www.ensembl.org/biomart/martview/5ac9b47cf3ebe667be370e92839a6277).
+Go to ``BioMart`` through the Ensembl webpage.
 
 First, let's identify the human coding genes that are related to coagulation.
 
@@ -929,7 +931,7 @@ Select the information we would like to display:
 By clicking on ``Results`` you will see the list of genes, and we can corroborate that they are involved in coagulation
 by reading the GO term definition.
 
->Q42. How many coding genes are involved in coagulation? _Hint: Click on ``Count``
+>Q42. How many coding genes are involved in coagulation? _Hint: Click on ``Count``_
 
 
 <!--<details>
