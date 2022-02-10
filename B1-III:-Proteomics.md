@@ -11,6 +11,8 @@ _Course: VT22 Bioinformatics 1 (SC00037)_
 
 ## The data
 
+The dataset consist of HeLa cells. The control group was grown in normal conditions, and a treatment group was grown in hypoxic conditions, that is with a limited amount of oxygen.
+
 Start by downloading the data by clicking [here](https://github.com/bcfgothenburg/VT21/blob/main/expression_data.xlsx?raw=true).
 
 Your input data should look *similar* to:
@@ -37,7 +39,6 @@ Install the following packages by typing the following code in the ``console``:
 install.packages("tidyverse")
 install.packages("readxl")
 install.packages("writexl")
-install.packages("kableExtra")
 
 if (!requireNamespace('BiocManager', quietly = TRUE))
     install.packages('BiocManager')
@@ -50,7 +51,7 @@ Now, load them so ``R`` can use their functions:
 library(tidyverse)
 library(readxl)
 library(writexl)
-library(kableExtra)
+library(knitr)
 library(EnhancedVolcano)
 ```
 
@@ -66,9 +67,6 @@ The ``head`` command below will let you see the first columns of your variables,
 ```r
 head(mydata)
 ```
-
-</details><br>
-
 
 The  ``tail`` command will show you the last lines of your variables:
 
@@ -115,11 +113,11 @@ summary(exprdata)
 
 As you can see it is not quite simple to interpret, so let's plot them as a boxplot:
 
-```{r}
-boxplot(exprdata, ylab = "ADD_Y_AXIS_TITLE_HERE", xlab = "ADD_X_AXIS_TITLE_HERE")
+```r
+boxplot(exprdata, ylab="ADD_Y_AXIS_TITLE_HERE", xlab="ADD_X_AXIS_TITLE_HERE")
 ```
 
->Q2. What can you conclude from this plot?
+>Q2. What can you conclude from this plot?<br>
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -139,7 +137,7 @@ Now, we need to check that the data is normally distributed. Sometimes the data 
 hist(unlist(exprdata))
 ```
 
-To prettify the graph, add the``breaks = ADD_A_NUMBER_HERE`` argument, this will make the graph smoother as it will add more/less breakpoints. Use numbers between 10 and 200 and select the one you like best. 
+To prettify the graph, add the ``breaks=ADD_A_NUMBER_HERE`` argument, this will make the graph smoother as it will add more/less breakpoints. Use numbers between 10 and 200 and select the one you like best. 
 
 
 <!--<details>
@@ -152,7 +150,7 @@ hist(unlist(exprdata), breaks=100)
 If the data is skewed to the right it is a good idea to log-transform to get closer to a normal distribution as the T-test assumes data is normally distributed. The histogram below is an example of rightly skewed data:
 
 <p align="center">
-<img src="http://bolt.mph.ufl.edu/files/2012/07/images-mod1-histogram5.gif">
+  <img src="http://bolt.mph.ufl.edu/files/2012/07/images-mod1-histogram5.gif">
 </p>
 
 
@@ -173,7 +171,7 @@ If you need to log-transform use the function ``log2`` (Don't forget to use the 
 
 ```r
 exprdata_log <- log2(exprdata)
-hist(unlist(exprdata_log), breaks = ADD_A_NUMBER_HERE)
+hist(unlist(exprdata_log), breaks=ADD_A_NUMBER_HERE)
 ```
 
 ## Principal Component Analysis (PCA)
@@ -192,7 +190,7 @@ head(exprdata_log_t[,1:5])
 We then save the PCA calculation:
 
 ```r
-pc <- prcomp(exprdata_log_t, center = TRUE, scale = TRUE)
+pc <- prcomp(exprdata_log_t, center=TRUE, scale=TRUE)
 ```
 
 ``center`` indicates whether the variables should be shifted to be zero centered and ``scale`` indicates whether the variables should be scaled to have unit variance.
@@ -221,13 +219,13 @@ Now, let's visualize the PCA for the samples:
 ```r
 pc_comp <- pc$x
 
-col1 = "ADD_COLOR_FOR_GROUP_1_HERE"
-col2 = "ADD_COLOR_FOR_GROUP_2_HERE"
+col1="ADD_COLOR_FOR_GROUP_1_HERE"
+col2="ADD_COLOR_FOR_GROUP_2_HERE"
 
-plot(pc_comp[1:6,1], pc_comp[1:6,2], col = rep(c(col1, col2), each = 3), xlab = "PC1", ylab = "PC2", pch = 16)
+plot(pc_comp[1:6,1], pc_comp[1:6,2], col=rep(c(col1, col2), each=3), xlab="PC1", ylab="PC2", pch=16)
 
-text(pc_comp[1:3,1], pc_comp[1:3,2], colnames(exprdata_log)[1:3], col = col1, pos = 4)
-text(pc_comp[4:6,1], pc_comp[4:6,2], colnames(exprdata_log)[4:6], col = col2, pos = 2)
+text(pc_comp[1:3,1], pc_comp[1:3,2], colnames(exprdata_log)[1:3], col=col1, pos=4)
+text(pc_comp[4:6,1], pc_comp[4:6,2], colnames(exprdata_log)[4:6], col=col2, pos=2)
 ```
 
 ``col`` sets the color, while ``xlab`` and ``ylab`` sets the labels for the *x* and *y* axis. The ``pos`` argument specifies the position of the text relative to the points.
@@ -236,12 +234,12 @@ The ggplot2 way is:
 
 ```r
 as.data.frame(pc_comp) %>% 
-  mutate(Group = str_remove(colnames(exprdata), "_.")) %>%       # create group variable
-  ggplot(aes(PC1, PC2, color = Group, label = row.names(.))) +   # plot PC1 and PC2
-  geom_point() +                                                 # add points
-  geom_text(size = 3, nudge_y = 2) +                             # add text and adjust relative to the points
-  xlim(c(-50,50)) +                                              # set limits for x-axis
-  theme_classic()                                                # set a classic theme
+  mutate(Group = str_remove(colnames(exprdata), "_.")) %>%   # create group variable
+  ggplot(aes(PC1, PC2, color=Group, label=row.names(.))) +   # plot PC1 and PC2
+  geom_point() +                                             # add points
+  geom_text(size=3, nudge_y = 2) +                           # add text and adjust relative to the points
+  xlim(c(-50,50)) +                                          # set limits for x-axis
+  theme_classic()                                            # set a classic theme
 ```
 
 >Q5. What can you conclude from the PCA plot?
@@ -259,7 +257,7 @@ They cluster okey. No obvious outliers. PC1 separates groups. PC2 separates with
 
 Fold changes are commonly used in the biological sciences as a mechanism for comparing the relative size of two measurements. 
 
-As a first step, we need to merge our biological replicates, so let's calculate the mean, for both the "Control" and the "Hypoxia", using the ``mean`` function:
+As a first step, we need to merge our biological replicates, so let's calculate the mean, for both the _"Control"_ and the _"Hypoxia"_, using the ``mean`` function:
 
 ```r
 head(apply(exprdata[,1:3], 1, mean))
@@ -268,7 +266,7 @@ head(apply(exprdata[,1:3], 1, mean))
 Now, we will use ``cbind`` to add the results (in this case the calculated means) as 2 extra columns at the end of our data matrix:
 
 ```r
-exprdata_out <- cbind(Accession = mydata$Accession,
+exprdata_out <- cbind(Accession=mydata$Accession,
                      exprdata, 
                      mean_Control = apply(exprdata[,1:3], 1, mean), 
                      mean_Hypoxia = apply(exprdata[,4:6], 1, mean))
@@ -285,7 +283,7 @@ head(exprdata_out)
 Select a log2-fold change to filter the data:
 
 ```r
-FC = ADD_FOLD_CHANGE_HERE
+FC=ADD_FOLD_CHANGE_HERE
 
 exprdata_out %>% filter(log2FC > FC)
 exprdata_out %>% filter(log2FC < -FC)
@@ -379,7 +377,7 @@ When we are testing for potential differences between datasets, the incidence of
 The ``p.adjust`` function harbours several methods to correct our pvalues. In this case we will use the **Benjamini and Hochberg test**, which deals with the false discover rate (FDR): the expected proportion of false discoveries amongst the rejected null hypotheses:
 
 ```r
-exprdata_out <- cbind(exprdata_out, fdr = p.adjust(exprdata_out$pvalue, method = "BH"))
+exprdata_out <- cbind(exprdata_out, fdr = p.adjust(exprdata_out$pvalue, method="BH"))
 head(exprdata_out)
 ```
 
@@ -396,7 +394,7 @@ All except 4 proteins (P31937, Q9UI10, Q96GS4, Q96PE7) are significant based on 
 To count the number of statistically significant changes, we can:
 
 ```r
-alfa = ADD_YOUR_THRESHOLD_HERE
+alfa=ADD_YOUR_THRESHOLD_HERE
 
 sum(exprdata_out$pvalue < alfa)
 sum(exprdata_out$fdr < alfa)
@@ -419,7 +417,7 @@ The following code will select peptides with a fold change greater than 1 and a 
 kable(exprdata_out[(exprdata_out$log2FC >1 & exprdata_out$fdr < 0.05),], caption = "Hypoxia peptides, FC > 1 and FDR < 0.05")
 ```
 
-Save **all** the results in an excel file. We will use them later in the course:
+Save all the results in an excel file. We will use them later in the course:
 
 ```r
 write_xlsx(exprdata_out, "results.xlsx")
@@ -440,7 +438,7 @@ head(heatdata)
 And then the heatmap:
 
 ```r
-heatmap(heatdata, Colv = NA, margins = c(7,5))
+heatmap(heatdata, Colv=NA, margins = c(7,5))
 ```
 
 ``Colv`` sets if we want to create a column dendrogram while ``margins`` sets a space between the text and the outer margin.
@@ -454,7 +452,7 @@ set <- exprdata_log[exprdata_out$fdr < 0.05, ]
 rownames(set) <- exprdata_out[exprdata_out$fdr < 0.05, ]$Accession
 heatdata2 <- as.matrix(set)
 
-heatmap(heatdata2, Colv = NA, margins = c(7,5))
+heatmap(heatdata2, Colv=NA, margins = c(7,5))
 ```
 
 >Q10. What can you say about the distribution of number of significantly up-regulated and down-regulated proteins from this plot?
@@ -475,17 +473,24 @@ Another way to visualize the results is by creating a volcano plot.
 
 ```r
 EnhancedVolcano(exprdata_out,                          # data to plot
-                lab = exprdata_out$Accession,          # labels (protein name)
-                x = 'log2FC',                          # value to plot in the X-axis
-                y = 'pvalue',                          # value to plot in the Y-axis
-                pCutoff = ADD_YOUR_THRESHOLD_HERE,     # cut off for the pvalue
-                FCcutoff = ADD_YOUR_TRHESHOLD_HERE,    # cut off for the fold change
-                title = 'ADD_YOUR_TITLE_HERE',         # Title of the plot
-                drawConnectors = TRUE)                 # enables connection between labels and points
+                 lab = exprdata_out$Accession,         # labels (protein name)
+                 x = "log2FC",                         # value to plot in the X-axis
+                 y = "pvalue",                         # value to plot in the Y-axis
+                 pCutoff = ADD_YOUR_THRESHOLD_HERE,    # cut off for the pvalue
+                 FCcutoff = ADD_YOUR_THRESHOLD_HERE,   # cut off for the fold change
+                 title = "ADD_YOUR_TITLE_HERE",        # Title of the plot
+                 subtitle = NULL,                      # Remove subtitle to create more space for the plot
+                 caption = NULL,                       # Remove caption to create more space for the plot 
+                                                         # (if you remove this line you will get the number of proteins plotted)
+                 legendPosition = "top",               # Position the legend on top of the plot
+                 axisLabSize = 11,                     # Set font size for axis labels
+                 labSize = 2.8,                        # Set font size for protein labels
+                 xlim = c(-3,3),                       # Set x-axis limits to -3 and 3 so the plot is symmetric
+                 ylim = c(0, 7))                       # Set y-axis limits to 0 and 7
 ```
   
-    
->Q11. Explain the legend. If you get cero "red" peptides, what would you do/conclude?
+   
+>Q11. Explain the legend. If you get zero "red" peptides, what would you do/conclude?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -499,7 +504,7 @@ P are peptides that are statistically significant, but do their FC
   is smaller than the threshold set, thus may not be of interest
 P & Log2 FC are the interesting peptides, enough data and change
 
-With cero peptides above the thresholds, we could lower our thresholds
+With zero peptides above the thresholds, we could lower our thresholds
 If this do not work, talk to Proteomics Facility, the exeriment may be not ordinary
 ```
 </details><br>-->    
