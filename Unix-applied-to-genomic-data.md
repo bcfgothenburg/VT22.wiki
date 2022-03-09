@@ -6,6 +6,7 @@ Exercises for the course:
 
   * [Command line first steps](https://github.com/bcfgothenburg/VT22/wiki/Unix-I:-Command-line-first-steps) 
   * [Some basic commands](https://github.com/bcfgothenburg/VT22/wiki/Unix-II:-Some-basic-commands) 
+  * [Awk crash course](https://github.com/bcfgothenburg/VT22/wiki/Awk-Crash-Course)
   * [Warm up exercises](https://github.com/bcfgothenburg/VT22/wiki/Unix-III:-Warm-up-exercises) 
   * [Basic scripting](https://github.com/bcfgothenburg/VT22/wiki/Unix-IV:-Basic-scripting)
   * [Identifying homologous sequences of a SARS-Cov protein](https://github.com/bcfgothenburg/VT22/wiki/Unix-V:-Identifying-homologous-sequences-of-a-SARS-Cov-protein) 
