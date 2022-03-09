@@ -1,6 +1,9 @@
 ### Course: VT22 Unix applied to genomic data (SC00036)
 <hr>
+
 Most of these exercises are based on: [Unix Tutorial](http://www.ee.surrey.ac.uk/Teaching/Unix/unix0.html) and [Learn Unix with applications to NGS data](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/Learn-Unix-with-applications-to-NGS-data)
+
+
 ***
 ## Connect to the server
 
