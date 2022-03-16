@@ -200,8 +200,8 @@ With KM we can only look at one (factor) variable at the time. To study several 
 First make a new variable where we categorize the patients into young and old with:
 
     ```r
-    ovarian$age_group<-factor(ifelse(ovarian$age>=50, "old", "young"), 
-                              levels = c("young", "old"))
+    ovarian$age_group <- factor(ifelse(ovarian$age>=50, "old", "young"), 
+                                levels = c("young", "old"))
     ```
 
 13. Use the `coxph()` function to make a Cox regression. Let your `surv` object be response and add the predictors `rx`, `resid.ds`, `age_group` and `ecog.ps`. Save this into the variable `mod.s2`. Use the `summary()` function to look at the results. Hazard ratios and their confidence intervals are given as *exp(coef)*,  *lower .95* and *upper .95*. 
