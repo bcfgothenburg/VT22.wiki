@@ -1,4 +1,4 @@
-### Course: VT21 Unix applied to genomic data (SC00036)
+### Course: VT22 Unix applied to genomic data (SC00036)
 <hr>
 
 
